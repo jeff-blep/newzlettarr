@@ -66,7 +66,7 @@ export function ImagesSettings() {
           <FormRow label="API Secret">
             <SecretInput value={d.apiSecret} onChange={(v) => img.set("apiSecret", v)} maw={420} />
           </FormRow>
-          <FormRow label="Folder" help="Everything Newzlettr uploads goes in this folder.">
+          <FormRow label="Folder" help="Everything Newzlettarr uploads goes in this folder.">
             <TextInput value={d.folder} onChange={(e) => img.set("folder", e.currentTarget.value)} maw={240} />
           </FormRow>
           <FormRow label="">
@@ -84,7 +84,7 @@ export function ImagesSettings() {
       <SettingsSection title="Cache">
         <FormRow label="Image Cache">
           <Text size="sm" c="dimmed" mb="xs">
-            Newzlettr remembers which posters it already uploaded so it never uploads the same one twice. Clearing forces fresh copies
+            Newzlettarr remembers which posters it already uploaded so it never uploads the same one twice. Clearing forces fresh copies
             {d.mode === "cloudinary" ? " and deletes everything in the Cloudinary folder" : ""}.
           </Text>
           <TestButton

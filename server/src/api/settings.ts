@@ -110,7 +110,7 @@ export function settingsRouter(db: DB): Router {
         try {
           await sendTelegram(
             { botToken: cfg.telegramBotToken, chatId: cfg.telegramChatId },
-            "👋 <b>Newzlettr</b> test message. Notifications are working.",
+            "👋 <b>Newzlettarr</b> test message. Notifications are working.",
           );
           result = { ok: true, message: "Test message sent. Check Telegram." };
         } catch (e) {

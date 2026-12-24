@@ -2,6 +2,7 @@ import type { DB } from "../db/index.js";
 import { createTransport, describeSmtpError, fromHeader, smtpConfigured } from "../integrations/mail.js";
 import { logger } from "../logging.js";
 import type { MailAttachment } from "../render/images.js";
+import { env } from "../paths.js";
 import { getSection } from "../settings.js";
 
 const log = logger("mail");
@@ -20,7 +21,7 @@ export interface OutgoingMail {
  * audience noted in the subject). Never set this in production.
  */
 export function redirectTarget(): string | null {
-  const v = process.env.NEWZLETTR_REDIRECT_ALL_MAIL_TO?.trim();
+  const v = env("REDIRECT_ALL_MAIL_TO")?.trim();
   return v ? v : null;
 }
 
@@ -52,7 +53,7 @@ export async function sendMail(db: DB, mail: OutgoingMail): Promise<{ messageId:
       html: mail.html,
       text: mail.text,
       attachments: mail.attachments?.map((a) => ({ filename: a.filename, content: a.content, contentType: a.contentType, cid: a.cid })),
-      headers: { "X-Mailer": "Newzlettr" },
+      headers: { "X-Mailer": "Newzlettarr" },
     });
     log.info({ messageId: info.messageId, recipients: redirect ? 1 : intended, redirected: !!redirect }, "email sent");
     return { messageId: info.messageId, delivered: redirect ? 1 : intended, redirected: !!redirect };

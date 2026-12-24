@@ -14,7 +14,7 @@ export interface TestServer {
 
 /** Fresh temp DB + app on a random port. Every test gets its own. */
 export async function startTestServer(): Promise<TestServer> {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "newzlettr-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "newzlettarr-test-"));
   const db = openDb(path.join(dir, "test.db"));
   const server: Server = await new Promise((resolve) => {
     const s = createApp(db).listen(0, "127.0.0.1", () => resolve(s));

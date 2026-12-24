@@ -3,6 +3,9 @@ import type { Section } from "../settings.js";
 import { logger } from "../logging.js";
 import { HttpError, httpFetch, httpJson, normalizeBaseUrl } from "./http.js";
 
+/** Kept from before the v2.3.0 rename so Plex doesn't treat the app as a new device. */
+const PLEX_CLIENT_ID = "newzlettr";
+
 const log = logger("plex");
 
 export interface PlexItem {
@@ -90,8 +93,8 @@ export class PlexClient {
   private headers() {
     return {
       "X-Plex-Token": this.cfg.token,
-      "X-Plex-Product": "Newzlettr",
-      "X-Plex-Client-Identifier": "newzlettr",
+      "X-Plex-Product": "Newzlettarr",
+      "X-Plex-Client-Identifier": PLEX_CLIENT_ID,
       Accept: "application/json",
     };
   }
@@ -127,7 +130,7 @@ export class PlexClient {
   async tokenValidAtPlexTv(): Promise<{ valid: boolean; username?: string } | null> {
     try {
       const res = await httpFetch("https://plex.tv/api/v2/user", {
-        headers: { "X-Plex-Token": this.cfg.token, "X-Plex-Client-Identifier": "newzlettr", Accept: "application/json" },
+        headers: { "X-Plex-Token": this.cfg.token, "X-Plex-Client-Identifier": PLEX_CLIENT_ID, Accept: "application/json" },
         timeoutMs: 6000,
       });
       if (res.status === 401) return { valid: false };
@@ -145,7 +148,7 @@ export class PlexClient {
    */
   async sharedUsers(machineIdentifier: string): Promise<PlexSharedUser[]> {
     const res = await httpFetch(`https://plex.tv/api/servers/${encodeURIComponent(machineIdentifier)}/shared_servers`, {
-      headers: { "X-Plex-Token": this.cfg.token, "X-Plex-Client-Identifier": "newzlettr", Accept: "application/xml" },
+      headers: { "X-Plex-Token": this.cfg.token, "X-Plex-Client-Identifier": PLEX_CLIENT_ID, Accept: "application/xml" },
       timeoutMs: 15_000,
     });
     if (res.status === 401) throw new HttpError("plex.tv rejected the token — use the server owner's Plex token", 401);
@@ -162,7 +165,7 @@ export class PlexClient {
   /** Plex user id → the display name the person set themselves (only when it isn't just their username/email). */
   async friendNames(): Promise<Map<string, string>> {
     const res = await httpFetch("https://plex.tv/api/users", {
-      headers: { "X-Plex-Token": this.cfg.token, "X-Plex-Client-Identifier": "newzlettr", Accept: "application/xml" },
+      headers: { "X-Plex-Token": this.cfg.token, "X-Plex-Client-Identifier": PLEX_CLIENT_ID, Accept: "application/xml" },
       timeoutMs: 15_000,
     });
     if (!res.ok) throw new HttpError(`plex.tv returned ${res.status}`, res.status);

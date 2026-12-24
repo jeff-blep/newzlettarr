@@ -23,7 +23,7 @@ const stamp = () => new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
 /** Consistent snapshot of the live DB (safe while running; WAL-aware). */
 export function createBackup(db: DB, kind: BackupInfo["kind"]): BackupInfo {
   fs.mkdirSync(BACKUP_DIR, { recursive: true });
-  const name = `newzlettr_${kind}_${stamp()}.db`;
+  const name = `newzlettarr_${kind}_${stamp()}.db`;
   const file = path.join(BACKUP_DIR, name);
   db.exec(`VACUUM INTO '${file.replace(/'/g, "''")}'`);
   if (kind === "scheduled") pruneScheduled();
@@ -39,7 +39,8 @@ function pruneScheduled() {
 }
 
 function describe(name: string): BackupInfo | null {
-  if (!/^newzlettr_(manual|scheduled)_[\dT-]+\.db$/.test(name)) return null;
+  // newzlettr_ = backups made before the v2.3.0 rename; still listed and restorable.
+  if (!/^(?:newzlettarr|newzlettr)_(manual|scheduled)_[\dT-]+\.db$/.test(name)) return null;
   const st = fs.statSync(path.join(BACKUP_DIR, name));
   return { name, sizeBytes: st.size, createdAt: st.mtime.toISOString(), kind: name.includes("_scheduled_") ? "scheduled" : "manual" };
 }
@@ -58,14 +59,14 @@ export function backupPath(name: string): string | null {
   return describe(path.basename(name)) && path.basename(name) === name ? path.join(BACKUP_DIR, name) : null;
 }
 
-/** Checks an uploaded file really is a Newzlettr database before staging it. */
+/** Checks an uploaded file really is a Newzlettarr database before staging it. */
 export function validateBackupFile(file: string): string | null {
   let d: DatabaseSync | null = null;
   try {
     d = new DatabaseSync(file, { readOnly: true });
     const v = (d.prepare("PRAGMA user_version").get() as { user_version: number }).user_version;
-    if (v < 1) return "That file isn't a Newzlettr backup (no schema version).";
-    if (v > MIGRATIONS.at(-1)!.version) return "That backup is from a newer Newzlettr. Update first, then restore.";
+    if (v < 1) return "That file isn't a Newzlettarr backup (no schema version).";
+    if (v > MIGRATIONS.at(-1)!.version) return "That backup is from a newer Newzlettarr. Update first, then restore.";
     for (const t of ["settings", "users", "newsletters", "templates", "recipients"]) {
       if (!d.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").get(t)) return `That backup is missing the ${t} table.`;
     }

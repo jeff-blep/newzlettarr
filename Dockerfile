@@ -12,9 +12,9 @@ RUN npm run build
 
 FROM node:24-alpine
 ARG VERSION=dev
-LABEL org.opencontainers.image.title="Newzlettr" \
+LABEL org.opencontainers.image.title="Newzlettarr" \
       org.opencontainers.image.description="Self-hosted Plex newsletter" \
-      org.opencontainers.image.source="https://github.com/jeff-blep/newzlettr" \
+      org.opencontainers.image.source="https://github.com/jeff-blep/newzlettarr" \
       org.opencontainers.image.version="${VERSION}"
 
 RUN apk add --no-cache su-exec
@@ -29,7 +29,7 @@ COPY --from=build /src/web/dist web/dist
 COPY server/assets server/assets
 COPY docker-entrypoint.sh /usr/local/bin/
 
-ENV NEWZLETTR_CONFIG_DIR=/config \
+ENV NEWZLETTARR_CONFIG_DIR=/config \
     PORT=3001 \
     PUID=1000 \
     PGID=1000 \

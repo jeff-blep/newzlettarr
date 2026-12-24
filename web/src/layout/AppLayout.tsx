@@ -32,7 +32,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
         <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
         <Link to="/" className={classes.brand}>
           <img src="/favicon.svg" width={28} height={28} alt="" />
-          Newzlettr
+          Newzlettarr
         </Link>
         <Group ml="auto" gap="md">
           <HealthIndicator />

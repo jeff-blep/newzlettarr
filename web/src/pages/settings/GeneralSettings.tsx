@@ -123,7 +123,7 @@ export function GeneralSettings() {
       <SettingsSection title="Links">
         <FormRow
           label="Application URL"
-          help="Optional. The address people use to reach this app, e.g. https://newzlettr.example.com — used for links inside emails."
+          help="Optional. The address people use to reach this app, e.g. https://newzlettarr.example.com — used for links inside emails."
         >
           <TextInput value={draft.applicationUrl} onChange={(e) => set("applicationUrl", e.currentTarget.value.trim())} placeholder="https://" maw={420} />
         </FormRow>

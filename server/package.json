@@ -1,9 +1,9 @@
 {
-  "name": "@newzlettr/server",
+  "name": "@newzlettarr/server",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "NEWZLETTR_CONFIG_DIR=../config tsx watch --clear-screen=false src/index.ts",
+    "dev": "NEWZLETTARR_CONFIG_DIR=../config tsx watch --clear-screen=false src/index.ts",
     "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --packages=external --sourcemap --outfile=dist/index.js",
     "typecheck": "tsc -p tsconfig.json"
   },

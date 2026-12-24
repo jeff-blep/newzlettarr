@@ -38,7 +38,7 @@ export function AuthPage({ mode }: { mode: "setup" | "login" }) {
               <img src="/favicon.svg" width={56} height={56} alt="" />
             </Center>
             <Title order={3} ta="center">
-              {setup ? "Welcome to Newzlettr" : "Sign in"}
+              {setup ? "Welcome to Newzlettarr" : "Sign in"}
             </Title>
             {setup && (
               <Alert icon={<IconInfoCircle size={18} />} variant="light">

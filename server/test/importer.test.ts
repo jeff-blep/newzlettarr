@@ -17,7 +17,7 @@ const v1 = {
     smtpSecure: false,
     smtpUser: "sender@example.com",
     smtpPass: "app-password",
-    fromAddress: "Example Newzlettr <sender@example.com>",
+    fromAddress: "Example Newzlettarr <sender@example.com>",
     plexUrl: "http://192.0.2.10:32400/",
     plexToken: "plex-token",
     tautulliUrl: "http://192.0.2.10:8181",
@@ -25,7 +25,7 @@ const v1 = {
     lookbackDays: 14,
     ownerRecommendation: { plexItemId: "12345", note: "Watch this" },
     imageHost: "cloudinary",
-    cloudinary: { cloudName: "demo", apiKey: "k", apiSecret: "s", folder: "newzlettr" },
+    cloudinary: { cloudName: "demo", apiKey: "k", apiSecret: "s", folder: "newzlettarr" },
   },
   recipients: [
     { fullName: "Ann Example", email: "Ann@Example.com" },
@@ -69,7 +69,7 @@ describe("v1 importer", () => {
     expect(getSection(db, "smtp")).toMatchObject({
       encryption: "starttls",
       username: "sender@example.com",
-      fromName: "Example Newzlettr",
+      fromName: "Example Newzlettarr",
       fromAddress: "sender@example.com",
     });
     expect(getSection(db, "images").mode).toBe("cloudinary");

@@ -20,7 +20,7 @@ log.level = getSection(db, "general").logLevel;
 getApiKey(db); // generate on first run
 // A crash mid-send leaves rows "running" forever; close them out honestly.
 const stale = db
-  .prepare("UPDATE sends SET status = 'failed', error = 'Interrupted (Newzlettr stopped mid-send)', finished_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE status = 'running'")
+  .prepare("UPDATE sends SET status = 'failed', error = 'Interrupted (Newzlettarr stopped mid-send)', finished_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE status = 'running'")
   .run().changes;
 if (stale) log.warn({ count: stale }, "marked interrupted sends as failed");
 addHealthContributor(newsletterHealth);
@@ -29,7 +29,7 @@ const PORT = Number(process.env.PORT || 3001);
 const HOST = process.env.HOST || "0.0.0.0";
 
 const server = createApp(db).listen(PORT, HOST, () => {
-  log.info({ version: VERSION, port: PORT, configDir: CONFIG_DIR, timezone: effectiveTimezone(db) }, "Newzlettr started");
+  log.info({ version: VERSION, port: PORT, configDir: CONFIG_DIR, timezone: effectiveTimezone(db) }, "Newzlettarr started");
 });
 
 const MIN = 60_000;

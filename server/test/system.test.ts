@@ -4,7 +4,7 @@ import { client, startTestServer, type TestServer } from "./helpers.js";
 describe("system: backups, restore validation, import", () => {
   let t: TestServer;
   let c: ReturnType<typeof client>;
-  // Backups go under NEWZLETTR_CONFIG_DIR, which vitest.config.ts points at a temp dir.
+  // Backups go under NEWZLETTARR_CONFIG_DIR, which vitest.config.ts points at a temp dir.
   beforeEach(async () => {
     t = await startTestServer();
     c = client(t.url);
@@ -17,26 +17,26 @@ describe("system: backups, restore validation, import", () => {
   it("creates a backup that is a real, valid database and lists it", async () => {
     const made = await c.req("POST", "/api/system/backups");
     expect(made.status).toBe(201);
-    expect(made.body.name).toMatch(/^newzlettr_manual_.*\.db$/);
+    expect(made.body.name).toMatch(/^newzlettarr_manual_.*\.db$/);
     const list = await c.req("GET", "/api/system/backups");
     expect(list.body.backups.map((b: { name: string }) => b.name)).toContain(made.body.name);
   });
 
   it("refuses path tricks on download/delete", async () => {
-    for (const n of ["..%2Fnewzlettr.db", "%2Fetc%2Fpasswd", "newzlettr.db"]) {
+    for (const n of ["..%2Fnewzlettarr.db", "%2Fetc%2Fpasswd", "newzlettarr.db"]) {
       expect((await c.req("GET", `/api/system/backups/${n}`)).status).toBe(404);
       expect((await c.req("DELETE", `/api/system/backups/${n}`)).status).toBe(404);
     }
   });
 
-  it("rejects a restore upload that isn't a Newzlettr database", async () => {
+  it("rejects a restore upload that isn't a Newzlettarr database", async () => {
     const res = await fetch(`${t.url}/api/system/restore`, {
       method: "POST",
       headers: { "content-type": "application/octet-stream", "x-api-key": (await apiKey()) },
       body: Buffer.alloc(4096, 7),
     });
     expect(res.status).toBe(400);
-    expect(((await res.json()) as { error: string }).error).toMatch(/isn't a SQLite database|isn't a Newzlettr/);
+    expect(((await res.json()) as { error: string }).error).toMatch(/isn't a SQLite database|isn't a Newzlettarr/);
   });
 
   it("imports v1 JSON through the API", async () => {
