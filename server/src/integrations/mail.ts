@@ -58,9 +58,9 @@ export async function testSmtp(cfg: SmtpConfig, sendTo?: string): Promise<{ ok: 
     await t.sendMail({
       from: fromHeader(cfg),
       to: sendTo,
-      subject: "Newzlettr test email",
-      text: "If you can read this, Newzlettr can send email. 🎉",
-      html: "<p>If you can read this, <b>Newzlettr</b> can send email. 🎉</p>",
+      subject: "Newzlettarr test email",
+      text: "If you can read this, Newzlettarr can send email. 🎉",
+      html: "<p>If you can read this, <b>Newzlettarr</b> can send email. 🎉</p>",
     });
     return { ok: true, message: `Test email sent to ${sendTo}.` };
   } catch (e) {

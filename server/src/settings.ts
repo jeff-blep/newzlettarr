@@ -34,7 +34,7 @@ export const smtpSchema = z.object({
   encryption: z.enum(["ssl", "starttls", "none"]).default("starttls"),
   username: z.string().trim().default(""),
   password: z.string().default(""),
-  fromName: z.string().trim().default("Newzlettr"),
+  fromName: z.string().trim().default("Newzlettarr"),
   fromAddress: z.string().trim().default(""),
   ignoreTlsErrors: z.boolean().default(false),
   /** BCC sends show the sending address as "To"; false = don't actually deliver a copy there. */
@@ -47,7 +47,7 @@ export const imagesSchema = z.object({
   cloudName: z.string().trim().default(""),
   apiKey: z.string().trim().default(""),
   apiSecret: z.string().default(""),
-  folder: z.string().trim().default("newzlettr"),
+  folder: z.string().trim().default("newzlettarr"),
 });
 
 export const contentSchema = z.object({

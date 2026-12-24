@@ -9,7 +9,7 @@ const scrypt = promisify(crypto.scrypt) as (pw: string, salt: Buffer, len: numbe
 const SCRYPT = { N: 16384, r: 8, p: 1 } as const;
 const KEYLEN = 64;
 
-export const SESSION_COOKIE = "newzlettr_session";
+export const SESSION_COOKIE = "newzlettarr_session";
 const SESSION_DAYS = 30;
 
 /* -------------------------------- passwords -------------------------------- */

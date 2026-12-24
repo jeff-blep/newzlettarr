@@ -50,7 +50,7 @@ export async function uploadImage(cfg: ImagesConfig, bytes: Buffer, contentType:
   return body.secure_url;
 }
 
-/** Deletes everything Newzlettr uploaded (the configured folder). */
+/** Deletes everything Newzlettarr uploaded (the configured folder). */
 export async function clearFolder(cfg: ImagesConfig): Promise<number> {
   let deleted = 0;
   for (let i = 0; i < 20; i++) {
@@ -83,7 +83,7 @@ export interface CloudinaryUsage {
 const usageCache = new Map<string, { at: number; value: CloudinaryUsage }>();
 const USAGE_TTL = 10 * 60_000;
 
-/** Account usage + what's in Newzlettr's folder. Cached 10 min (the Admin API is rate-limited). */
+/** Account usage + what's in Newzlettarr's folder. Cached 10 min (the Admin API is rate-limited). */
 export async function cloudinaryUsage(cfg: ImagesConfig, fresh = false): Promise<CloudinaryUsage> {
   const key = `${cfg.cloudName}:${cfg.apiKey}:${cfg.folder}`;
   const hit = usageCache.get(key);
@@ -101,7 +101,7 @@ export async function cloudinaryUsage(cfg: ImagesConfig, fresh = false): Promise
   };
   const u = await httpJson<Usage>(api(cfg, "/usage"), { headers, timeoutMs: 15_000 });
 
-  // Sum Newzlettr's own folder (paged; stop after 10 pages = 5,000 images).
+  // Sum Newzlettarr's own folder (paged; stop after 10 pages = 5,000 images).
   let images = 0;
   let bytes = 0;
   let cursor: string | undefined;

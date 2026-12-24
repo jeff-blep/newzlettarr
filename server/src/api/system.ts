@@ -55,7 +55,7 @@ export function systemRouter(db: DB): Router {
     const level = ["trace", "debug", "info", "warn", "error"].includes(String(req.query.level)) ? (String(req.query.level) as LogEntry["level"]) : "info";
     res.json(readLogs({ minLevel: level, q: typeof req.query.q === "string" ? req.query.q : undefined, limit: Math.min(2000, Number(req.query.limit) || 500) }));
   });
-  r.get("/logs/download", (_req, res) => res.download(LOG_FILE, "newzlettr.txt"));
+  r.get("/logs/download", (_req, res) => res.download(LOG_FILE, "newzlettarr.txt"));
 
   /* --------------------------------- backups -------------------------------- */
 
@@ -76,7 +76,7 @@ export function systemRouter(db: DB): Router {
   /** Stage a restore from an uploaded backup; applied on next restart. */
   r.post("/restore", express.raw({ type: "application/octet-stream", limit: "200mb" }), (req, res) => {
     const body = req.body as Buffer;
-    if (!Buffer.isBuffer(body) || body.length < 512) return res.status(400).json({ error: "Upload a Newzlettr backup (.db) file" });
+    if (!Buffer.isBuffer(body) || body.length < 512) return res.status(400).json({ error: "Upload a Newzlettarr backup (.db) file" });
     const tmp = `${RESTORE_FILE}.upload`;
     fs.writeFileSync(tmp, body);
     const problem = validateBackupFile(tmp);
@@ -86,7 +86,7 @@ export function systemRouter(db: DB): Router {
     }
     fs.renameSync(tmp, RESTORE_FILE);
     log.warn("restore staged; will apply on next restart");
-    res.json({ ok: true, message: "Backup checked and staged. Restart Newzlettr (restart the container) to finish restoring." });
+    res.json({ ok: true, message: "Backup checked and staged. Restart Newzlettarr (restart the container) to finish restoring." });
   });
   r.delete("/restore", (_req, res) => {
     fs.rmSync(RESTORE_FILE, { force: true });

@@ -102,7 +102,7 @@ export function CloudinaryUsageCard() {
         </SimpleGrid>
 
         <Text size="sm">
-          Newzlettr's folder <b>“{u.folder.name}”</b>: {num.format(u.folder.images)}
+          Newzlettarr's folder <b>“{u.folder.name}”</b>: {num.format(u.folder.images)}
           {u.folder.truncated ? "+" : ""} images, {bytes(u.folder.bytes)}.
         </Text>
       </Stack>

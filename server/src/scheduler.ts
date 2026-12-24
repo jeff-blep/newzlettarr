@@ -42,7 +42,7 @@ export async function runDueNewsletters(db: DB, now = new Date()): Promise<{ sen
             `INSERT OR IGNORE INTO sends(newsletter_id, newsletter_name, trigger, scheduled_for, status, error, finished_at)
              VALUES(?, ?, 'scheduled', ?, 'skipped', ?, strftime('%Y-%m-%dT%H:%M:%fZ','now'))`,
           )
-          .run(row.id, row.name, iso, `Missed: Newzlettr wasn't running at the scheduled time (noticed ${Math.round(late / 60000)} min late)`);
+          .run(row.id, row.name, iso, `Missed: Newzlettarr wasn't running at the scheduled time (noticed ${Math.round(late / 60000)} min late)`);
         if (Number(res.changes)) {
           skipped++;
           notifySendInBackground(db, toSendRecord(db.prepare("SELECT * FROM sends WHERE id = ?").get(res.lastInsertRowid) as Record<string, unknown>));

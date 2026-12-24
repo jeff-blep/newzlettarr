@@ -1,8 +1,8 @@
-# Newzlettr
+# Newzlettarr
 
 **Send your Plex users a good-looking newsletter about what's on your server.**
 
-Newzlettr emails the people you share your Plex server with: the movies and episodes you've added,
+Newzlettarr emails the people you share your Plex server with: the movies and episodes you've added,
 what everyone's been watching, a "Host's Pick" with your own recommendation, and anything else you
 want to say. Set it up once, pick a schedule, and it goes out on its own. If you've used Sonarr or
 Radarr, it'll feel familiar.
@@ -62,11 +62,11 @@ Radarr, it'll feel familiar.
 You'll need:
 
 - **Plex Media Server** — and your [Plex token](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/).
-- **[Tautulli](https://tautulli.com)** — connected to your Plex server. Newzlettr gets its "what's
+- **[Tautulli](https://tautulli.com)** — connected to your Plex server. Newzlettarr gets its "what's
   been watched" numbers from it. You'll need its address and API key (Tautulli → Settings → Web
   Interface → API).
 - **An email account to send from** — almost any provider works (see [Email](#email)).
-- **Docker** — to run Newzlettr.
+- **Docker** — to run Newzlettarr.
 - **[Cloudinary](https://cloudinary.com)** *(optional)* — a free account hosts the poster images
   so the emails stay small. Without it, posters are attached to each email instead.
 - **[Telegram](https://telegram.org)** *(optional)* — if you'd like a message when a newsletter
@@ -74,26 +74,26 @@ You'll need:
 
 ## Install
 
-Newzlettr runs in Docker on just about anything: a Windows/Linux PC, Mac, Synology, Unraid or
+Newzlettarr runs in Docker on just about anything: a Windows/Linux PC, Mac, Synology, Unraid or
 Raspberry Pi.
 
 ```bash
-docker run -d --name newzlettr \
+docker run -d --name newzlettarr \
   -p 3001:3001 \
   -e TZ=America/New_York \
   -e PUID=1000 -e PGID=1000 \
-  -v /path/to/newzlettr/config:/config \
+  -v /path/to/newzlettarr/config:/config \
   --restart unless-stopped \
-  ghcr.io/jeff-blep/newzlettr:latest
+  ghcr.io/jeff-blep/newzlettarr:latest
 ```
 
 or with Docker Compose:
 
 ```yaml
 services:
-  newzlettr:
-    image: ghcr.io/jeff-blep/newzlettr:latest
-    container_name: newzlettr
+  newzlettarr:
+    image: ghcr.io/jeff-blep/newzlettarr:latest
+    container_name: newzlettarr
     ports:
       - "3001:3001"
     environment:
@@ -101,7 +101,7 @@ services:
       - PUID=1000             # the user/group that owns the config folder
       - PGID=1000
     volumes:
-      - ./config:/config      # where Newzlettr keeps everything
+      - ./config:/config      # where Newzlettarr keeps everything
     restart: unless-stopped
 ```
 
@@ -124,7 +124,7 @@ you've backed up everything.
 
 ### Email
 
-Newzlettr sends through your own email account. You'll need four things from your email provider —
+Newzlettarr sends through your own email account. You'll need four things from your email provider —
 search "*your provider* SMTP settings" if you're not sure:
 
 - **Server** — e.g. `smtp.yourprovider.com`
@@ -141,11 +141,11 @@ Turn off **Copy to Sender** in Settings → Email and only your recipients get i
 
 ### Notifications
 
-Newzlettr can send you a Telegram message about your newsletters. Turn on any mix of:
+Newzlettarr can send you a Telegram message about your newsletters. Turn on any mix of:
 
 - **Sent** — a newsletter went out, and to how many people
 - **Failed** — a newsletter didn't send, or some people didn't get it (with the reason)
-- **Skipped** — a scheduled newsletter was skipped because Newzlettr was off at the time
+- **Skipped** — a scheduled newsletter was skipped because Newzlettarr was off at the time
 
 To set it up:
 
@@ -181,19 +181,27 @@ docker compose up -d
 `docker run` command again with the same `/config` folder:
 
 ```bash
-docker pull ghcr.io/jeff-blep/newzlettr:latest
-docker stop newzlettr && docker rm newzlettr
-docker run -d --name newzlettr ...   # the same command you installed with
+docker pull ghcr.io/jeff-blep/newzlettarr:latest
+docker stop newzlettarr && docker rm newzlettarr
+docker run -d --name newzlettarr ...   # the same command you installed with
 ```
 
 **Other setups:**
 
-- **Unraid** — on the Docker tab, click **Check for Updates**, then **Update** on Newzlettr.
+- **Unraid** — on the Docker tab, click **Check for Updates**, then **Update** on Newzlettarr.
 - **Portainer** — open the container, choose **Recreate** and turn on **Pull latest image**.
 - **Synology Container Manager** — under **Image**, choose **Update** when it says one is available.
-- **Watchtower** — updates Newzlettr automatically; nothing to do.
+- **Watchtower** — updates Newzlettarr automatically; nothing to do.
 
 To check it worked, look at the version under **System → Status**.
+
+### Coming from Newzlettr (before v2.3.0)
+
+Newzlettarr was called **Newzlettr** until v2.3.0. Nothing is lost when you switch:
+your data, backups, settings and environment variables all keep working as they are.
+The only change you need to make is the image name. Point your container at
+`ghcr.io/jeff-blep/newzlettarr:latest` instead of `ghcr.io/jeff-blep/newzlettr:latest`, using the same
+`/config` folder. The old image name still gets updates for now, but it will stop in a future release.
 
 ## Upgrading from v1
 
@@ -210,14 +218,14 @@ Requires Node 22.13+.
 npm install
 npm run dev        # app on http://localhost:5173 (data in ./config)
 npm test
-npm run build && NEWZLETTR_CONFIG_DIR=./config npm start
+npm run build && NEWZLETTARR_CONFIG_DIR=./config npm start
 ```
 
-Set `NEWZLETTR_REDIRECT_ALL_MAIL_TO=you@example.com` while testing to send **every** email to
+Set `NEWZLETTARR_REDIRECT_ALL_MAIL_TO=you@example.com` while testing to send **every** email to
 that one address instead of real recipients. Never set it on a live server.
 
 Image tags: `latest` (newest release), `2.0.0` etc. (a specific version), `edge` (newest code).
-To build the image yourself: `docker build -t newzlettr .`
+To build the image yourself: `docker build -t newzlettarr .`
 
 ## License
 

@@ -8,7 +8,7 @@ import { getSection, parsePatch, setSection } from "../src/settings.js";
 import { client, startTestServer } from "./helpers.js";
 
 function tempDb() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "newzlettr-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "newzlettarr-test-"));
   return openDb(path.join(dir, "t.db"));
 }
 

@@ -5,7 +5,7 @@ import { LOG_FILE } from "./paths.js";
 const MAX_LOG_BYTES = 5 * 1024 * 1024;
 const KEEP_ROTATED = 5;
 
-/** Size-based rotation: newzlettr.txt -> .0.txt ... (oldest dropped). Called at startup and by a task. */
+/** Size-based rotation: newzlettarr.txt -> .0.txt ... (oldest dropped). Called at startup and by a task. */
 export function rotateLogsIfNeeded(file = LOG_FILE): boolean {
   try {
     if (!fs.existsSync(file) || fs.statSync(file).size < MAX_LOG_BYTES) return false;

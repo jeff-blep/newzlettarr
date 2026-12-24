@@ -1,7 +1,7 @@
 import type { Section } from "../settings.js";
 import { HttpError, httpJson, normalizeBaseUrl } from "./http.js";
 
-/** Read-only commands only. Newzlettr never calls anything that changes Tautulli. */
+/** Read-only commands only. Newzlettarr never calls anything that changes Tautulli. */
 const ALLOWED = new Set([
   "get_tautulli_info",
   "get_home_stats",

@@ -4,7 +4,7 @@ import { normalizeBaseUrl } from "../integrations/http.js";
 import { DEFAULT_HISTORY_DAYS, setSection } from "../settings.js";
 import { v1ScheduleToCron } from "../schedule.js";
 
-/** Shapes as written by Newzlettr v1 (server/index.mjs). Everything optional: v1 files vary. */
+/** Shapes as written by Newzlettr v1 (the app's name before v2.3.0) (server/index.mjs). Everything optional: v1 files vary. */
 export interface V1Files {
   config?: Record<string, unknown>;
   recipients?: unknown;
@@ -67,7 +67,7 @@ export function importV1(db: DB, files: V1Files): ImportSummary {
           encryption: secure ? "ssl" : port === 25 ? "none" : "starttls",
           username: str(c.smtpUser) || str(c.smtpEmailLogin),
           password: str(c.smtpPass),
-          fromName: from.name || "Newzlettr",
+          fromName: from.name || "Newzlettarr",
           fromAddress: from.address || str(c.smtpUser),
         });
         s.settings.push("Email");
@@ -80,7 +80,7 @@ export function importV1(db: DB, files: V1Files): ImportSummary {
           cloudName: str(cl.cloudName),
           apiKey: str(cl.apiKey),
           apiSecret: str(cl.apiSecret),
-          folder: str(cl.folder) || "newzlettr",
+          folder: str(cl.folder) || "newzlettr" /* v1's default folder, where its images already are */,
         });
         s.settings.push("Images");
       }

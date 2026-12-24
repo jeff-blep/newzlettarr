@@ -1,6 +1,6 @@
 /**
- * Import Newzlettr v1 JSON files into the v2 database.
- *   NEWZLETTR_CONFIG_DIR=./config tsx server/src/cli/import-v1.ts <dir-with-v1-json-files>
+ * Import Newzlettarr v1 JSON files into the v2 database.
+ *   NEWZLETTARR_CONFIG_DIR=./config tsx server/src/cli/import-v1.ts <dir-with-v1-json-files>
  * Reads config.json, recipients.json, templates (emailtemplates.json) and newsletters.json if present.
  */
 import fs from "node:fs";

@@ -104,7 +104,7 @@ export async function resolveForEmail(db: DB, html: string): Promise<{ html: str
       } else {
         let cid = byHash.get(hash);
         if (!cid) {
-          cid = `${hash.slice(0, 20)}@newzlettr`;
+          cid = `${hash.slice(0, 20)}@newzlettarr`;
           byHash.set(hash, cid);
           const ext = contentType.includes("png") ? "png" : "jpg";
           attachments.push({ filename: `${hash.slice(0, 12)}.${ext}`, content: bytes, contentType, cid });

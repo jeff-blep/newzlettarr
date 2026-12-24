@@ -59,7 +59,7 @@ export function SystemBackup() {
 
       {q.data?.restorePending && (
         <Alert color="yellow" mb="md" title="Restore pending">
-          A backup is staged and will replace the current data the next time Newzlettr restarts (restart the container).{" "}
+          A backup is staged and will replace the current data the next time Newzlettarr restarts (restart the container).{" "}
           <Button size="compact-xs" variant="subtle" onClick={async () => (await del("/api/system/restore"), refresh())}>
             Cancel restore
           </Button>
@@ -133,7 +133,7 @@ export function SystemBackup() {
 
       <SettingsSection title="Restore">
         <Text size="sm" c="dimmed" mb="sm" maw={720}>
-          Upload a backup (.db) to replace everything with it. It's checked first, then applied when Newzlettr restarts; the current data is kept alongside as a safety copy.
+          Upload a backup (.db) to replace everything with it. It's checked first, then applied when Newzlettarr restarts; the current data is kept alongside as a safety copy.
         </Text>
         <FileButton onChange={setRestoreFile} accept=".db,application/octet-stream">
           {(props) => (
@@ -202,7 +202,7 @@ function ImportV1() {
   return (
     <SettingsSection title="Import from Newzlettr v1">
       <Text size="sm" c="dimmed" mb="sm" maw={720}>
-        Moving from the original Newzlettr? Select its <Code>config.json</Code>, <Code>recipients.json</Code>, <Code>emailtemplates.json</Code> and{" "}
+        Moving from the original Newzlettr (v1)? Select its <Code>config.json</Code>, <Code>recipients.json</Code>, <Code>emailtemplates.json</Code> and{" "}
         <Code>newsletters.json</Code>. Newsletters come in <b>disabled</b> so nothing sends until you switch them on. Safe to run more than once.
       </Text>
       <Group>

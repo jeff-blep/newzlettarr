@@ -43,7 +43,10 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
+          # newzlettr = the pre-2.3.0 name, still published so existing installs (and Watchtower) keep updating.
           images: |
+            ghcr.io/${{ github.repository_owner }}/newzlettarr
+            ${{ env.HAS_DOCKERHUB == 'true' && format('docker.io/{0}/newzlettarr', secrets.DOCKERHUB_USERNAME) || '' }}
             ghcr.io/${{ github.repository_owner }}/newzlettr
             ${{ env.HAS_DOCKERHUB == 'true' && format('docker.io/{0}/newzlettr', secrets.DOCKERHUB_USERNAME) || '' }}
           tags: |

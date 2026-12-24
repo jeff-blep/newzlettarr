@@ -69,7 +69,7 @@ export function NotificationsSettings() {
         <FormRow label="Failed" help="A newsletter didn't send, or some people didn't get it.">
           <Switch checked={d.onFailed} onChange={(e) => n.set("onFailed", e.currentTarget.checked)} />
         </FormRow>
-        <FormRow label="Skipped" help="A scheduled newsletter was skipped because Newzlettr was off at the time.">
+        <FormRow label="Skipped" help="A scheduled newsletter was skipped because Newzlettarr was off at the time.">
           <Switch checked={d.onSkipped} onChange={(e) => n.set("onSkipped", e.currentTarget.checked)} />
         </FormRow>
         <FormRow label="">

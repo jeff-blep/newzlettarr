@@ -1,6 +1,6 @@
 import { createTheme, type MantineColorsTuple } from "@mantine/core";
 
-// Newzlettr's own accent (violet), in the spirit of the *arr apps' single-accent dark UI.
+// Newzlettarr's own accent (violet), in the spirit of the *arr apps' single-accent dark UI.
 const newz: MantineColorsTuple = [
   "#f0ecff",
   "#dcd4ff",
